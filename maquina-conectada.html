@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Máquina conectada · TXIRBIL Taller Conectado</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+  <header class="bg-slate-900 text-white">
+    <div class="max-w-6xl mx-auto px-4 py-5 flex items-center justify-between">
+      <a href="index.html" class="font-bold text-xl">
+        TXIRBIL <span class="text-amber-400">Taller Conectado</span>
+      </a>
+      <button id="boton-menu" type="button" class="md:hidden border border-slate-600 px-3 py-2 rounded-lg" aria-controls="menu-principal" aria-expanded="false">
+        Menú
+      </button>
+      <nav id="menu-principal" class="hidden md:flex flex-col md:flex-row gap-2 md:gap-5 absolute md:static top-20 left-4 right-4 bg-slate-900 p-4 md:p-0 rounded-lg md:rounded-none" aria-label="Menú principal">
+        <a href="index.html" class="hover:text-amber-400">Inicio</a>
+        <a href="nube.html" class="hover:text-amber-400">La nube</a>
+        <a href="partes.html" class="hover:text-amber-400">Partes</a>
+        <a href="maquina-conectada.html" class="text-amber-400 font-semibold">Máquina conectada</a>
+        <a href="tecnologias.html" class="hover:text-amber-400">Tecnologías</a>
+        <a href="propuesta.html" class="hover:text-amber-400">Propuesta</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="flex-1">
+    <section class="max-w-6xl mx-auto px-4 py-10 md:py-16">
+      <p class="uppercase tracking-widest text-sm font-semibold text-amber-600">Internet de las cosas</p>
+      <h1 class="text-4xl md:text-5xl font-bold mt-3 text-slate-900">Máquina conectada</h1>
+      <p class="mt-5 text-lg text-slate-600 max-w-4xl leading-relaxed">
+        Consulta los datos de los sensores del TC-02 y del CM-02. Elige una máquina
+        y un periodo para ver la vibración, la temperatura y el estado de la máquina.
+      </p>
+    </section>
+
+    <section class="bg-white border-y border-slate-200">
+      <div class="max-w-6xl mx-auto px-4 py-8">
+        <div class="grid sm:grid-cols-3 gap-4">
+          <label class="font-semibold text-slate-800">
+            Máquina
+            <select id="selector-maquina" class="mt-2 w-full border border-slate-300 rounded-lg p-3 bg-white">
+              <option value="TC-02">TC-02 · Torno CNC</option>
+              <option value="CM-02">CM-02 · Centro de mecanizado</option>
+            </select>
+          </label>
+          <label class="font-semibold text-slate-800">
+            Desde
+            <input id="fecha-desde" type="date" class="mt-2 w-full border border-slate-300 rounded-lg p-3 bg-white">
+          </label>
+          <label class="font-semibold text-slate-800">
+            Hasta
+            <input id="fecha-hasta" type="date" class="mt-2 w-full border border-slate-300 rounded-lg p-3 bg-white">
+          </label>
+        </div>
+        <p id="estado-datos" class="mt-4 text-slate-600" role="status">Cargando datos...</p>
+      </div>
+    </section>
+
+    <section class="max-w-6xl mx-auto px-4 py-12">
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <article class="bg-white p-5 rounded-lg border border-slate-200 shadow-sm">
+          <p class="text-sm font-semibold text-slate-500">Horas trabajando</p>
+          <p id="tarjeta-trabajando" class="mt-2 text-3xl font-bold text-slate-900">—</p>
+        </article>
+        <article class="bg-white p-5 rounded-lg border border-slate-200 shadow-sm">
+          <p class="text-sm font-semibold text-slate-500">Horas paradas</p>
+          <p id="tarjeta-parada" class="mt-2 text-3xl font-bold text-slate-900">—</p>
+        </article>
+        <article class="bg-white p-5 rounded-lg border border-slate-200 shadow-sm">
+          <p class="text-sm font-semibold text-slate-500">Piezas fabricadas</p>
+          <p id="tarjeta-piezas" class="mt-2 text-3xl font-bold text-slate-900">—</p>
+        </article>
+        <article class="bg-white p-5 rounded-lg border border-slate-200 shadow-sm">
+          <p class="text-sm font-semibold text-slate-500">Vibración máxima</p>
+          <p id="tarjeta-vibracion" class="mt-2 text-3xl font-bold text-slate-900">—</p>
+        </article>
+      </div>
+
+      <div class="grid lg:grid-cols-[1fr_2fr] gap-6 mt-8">
+        <article class="bg-white p-6 rounded-lg border border-slate-200 shadow-sm">
+          <h2 class="text-2xl font-bold text-slate-900">Semáforo de vibración</h2>
+          <div id="semaforo" class="mt-5 w-28 h-28 rounded-full bg-slate-300 mx-auto border-8 border-slate-700" aria-label="Semáforo sin datos"></div>
+          <p id="valor-semaforo" class="mt-5 text-center text-3xl font-bold text-slate-900">—</p>
+          <p id="fecha-semaforo" class="mt-2 text-center text-slate-600">Sin datos</p>
+          <p class="mt-5 text-sm text-slate-600">
+            Verde &lt; 2,8 · Amarillo 2,8–7,1 · Rojo &gt; 7,1 mm/s
+          </p>
+        </article>
+
+        <article class="bg-white p-6 rounded-lg border border-slate-200 shadow-sm">
+          <h2 class="text-2xl font-bold text-slate-900">Vibración por hora</h2>
+          <p class="mt-2 text-slate-600">Media de cada hora. Las líneas marcan 2,8 y 7,1 mm/s.</p>
+          <div class="mt-5 h-80"><canvas id="grafico-vibracion"></canvas></div>
+        </article>
+      </div>
+
+      <article class="bg-white p-6 rounded-lg border border-slate-200 shadow-sm mt-6">
+        <h2 class="text-2xl font-bold text-slate-900">Temperatura del husillo por hora</h2>
+        <p class="mt-2 text-slate-600">La línea roja marca el aviso a 45 °C.</p>
+        <div class="mt-5 h-80"><canvas id="grafico-temperatura"></canvas></div>
+      </article>
+    </section>
+
+    <section class="bg-white border-y border-slate-200">
+      <div class="max-w-6xl mx-auto px-4 py-12">
+        <h2 class="text-3xl font-bold text-slate-900">Sistema IoT de TXIRBIL</h2>
+        <p class="mt-4 text-lg text-slate-600 max-w-4xl">
+          Los datos siguen cuatro pasos: sensor, conectividad, plataforma en la
+          nube y aplicación.
+        </p>
+        <div class="grid md:grid-cols-[1fr_auto_1fr_auto_1fr_auto_1fr] gap-3 items-center mt-8">
+          <article class="bg-slate-50 p-5 rounded-lg border border-slate-200 text-center">
+            <span class="text-3xl">📡</span><h3 class="mt-2 font-bold">Sensor</h3>
+            <p class="mt-2 text-slate-600">Mide vibración, temperatura y consumo.</p>
+          </article>
+          <span class="text-3xl text-amber-600 text-center">→</span>
+          <article class="bg-slate-50 p-5 rounded-lg border border-slate-200 text-center">
+            <span class="text-3xl">🔌</span><h3 class="mt-2 font-bold">Conectividad</h3>
+            <p class="mt-2 text-slate-600">Envía las lecturas por la red.</p>
+          </article>
+          <span class="text-3xl text-amber-600 text-center">→</span>
+          <article class="bg-slate-50 p-5 rounded-lg border border-slate-200 text-center">
+            <span class="text-3xl">☁️</span><h3 class="mt-2 font-bold">Nube</h3>
+            <p class="mt-2 text-slate-600">Guarda el archivo CSV de sensores.</p>
+          </article>
+          <span class="text-3xl text-amber-600 text-center">→</span>
+          <article class="bg-slate-50 p-5 rounded-lg border border-slate-200 text-center">
+            <span class="text-3xl">💻</span><h3 class="mt-2 font-bold">Aplicación</h3>
+            <p class="mt-2 text-slate-600">Esta web convierte datos en gráficos.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="max-w-6xl mx-auto px-4 py-12">
+      <h2 class="text-3xl font-bold text-slate-900">Análisis de la avería del TC-02</h2>
+      <div class="grid md:grid-cols-2 gap-6 mt-8">
+        <article class="bg-white p-6 rounded-lg border border-slate-200">
+          <h3 class="text-xl font-bold text-slate-900">¿Cuándo se pudo avisar?</h3>
+          <p class="mt-3 text-slate-600 leading-relaxed">
+            La media diaria de vibración pasó a amarillo el <strong>26/10/2026</strong>.
+            Pasó a rojo el <strong>02/11/2026</strong>, un día antes de la avería del
+            <strong>03/11/2026</strong>. El aviso amarillo llegó ocho días antes.
+          </p>
+        </article>
+        <article class="bg-white p-6 rounded-lg border border-slate-200">
+          <h3 class="text-xl font-bold text-slate-900">Temperatura y vibración</h3>
+          <p class="mt-3 text-slate-600 leading-relaxed">
+            La temperatura sube al mismo tiempo que la vibración y supera 45 °C.
+            Es probable que el rodamiento esté trabajando con más rozamiento:
+            el movimiento irregular genera calor y el husillo se calienta.
+          </p>
+        </article>
+        <article class="bg-white p-6 rounded-lg border border-slate-200">
+          <h3 class="text-xl font-bold text-slate-900">Comparación con el CM-02</h3>
+          <p class="mt-3 text-slate-600 leading-relaxed">
+            El CM-02 mantiene vibraciones normalmente bajas y no sigue el aumento
+            continuo del TC-02. Esto indica que el problema estaba relacionado con
+            el torno, no con la forma general de recoger los datos.
+          </p>
+        </article>
+        <article class="bg-white p-6 rounded-lg border border-slate-200">
+          <h3 class="text-xl font-bold text-slate-900">Mantenimiento y ahorro</h3>
+          <p class="mt-3 text-slate-600 leading-relaxed">
+            TXIRBIL estaba usando mantenimiento correctivo: esperaba a que la
+            máquina se averiara. Se propone mantenimiento predictivo, revisando
+            el rodamiento al recibir el aviso amarillo. Así se podría evitar una
+            parada de más de un día y los retrasos de pedidos. El coste de máquina
+            del TC-02 es 55 €/h: una parada de 24 horas cuesta más de 1.320 €,
+            sin contar el retraso de pedidos ni el trabajo perdido.
+          </p>
+        </article>
+      </div>
+
+      <article class="bg-slate-900 text-white p-6 rounded-lg mt-6">
+        <h3 class="text-xl font-bold text-amber-400">Propuesta de alerta</h3>
+        <p class="mt-3 text-slate-300 leading-relaxed">
+          Cuando la vibración supere <strong>2,8 mm/s durante más de una hora</strong>,
+          el sistema debe enviar un mensaje al jefe de taller y al responsable de
+          mantenimiento. Si supera <strong>7,1 mm/s</strong>, debe avisar por
+          teléfono y recomendar parar la máquina para revisarla.
+        </p>
+      </article>
+    </section>
+  </main>
+
+  <footer class="bg-slate-900 text-slate-400 text-xs text-center py-6">
+    TXIRBIL Mecanizados S.L. · Empresa ficticia con fines educativos
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="js/menu.js"></script>
+  <script src="js/maquina.js"></script>
+</body>
+</html>

@@ -19,8 +19,8 @@ Crear la web de TXIRBIL (portada, menú y máquinas) y una página que explique 
 4. Página **`nube.html`** («La nube en TXIRBIL»):
    - Qué es la nube, explicado con tus palabras y un dibujo o esquema.
    - IaaS, PaaS y SaaS con un ejemplo del taller cada uno.
-   - **Tabla de los servicios que usamos en este proyecto**: GitHub, GitHub Pages, Codespaces, Copilot, Google Forms y Google Sheets. Para cada uno: para qué lo usamos, modelo (IaaS, PaaS o SaaS), si es gratis o de pago y qué pasaría si dejara de funcionar.
-   - 3 ventajas y 3 inconvenientes de la nube **para TXIRBIL**.
+     - **Tabla de los servicios que usamos en este proyecto**: GitHub, GitHub Pages, Codespaces, Copilot, Google Forms y Google Sheets. Para cada uno: para qué lo usamos, modelo (IaaS, PaaS o SaaS), si es gratis o de pago y qué pasaría si dejara de funcionar.
+     - 3 ventajas y 3 inconvenientes de la nube **para TXIRBIL**.
 5. Comprobar que la web se ve bien en el móvil.
 
 ### Prompts sugeridos

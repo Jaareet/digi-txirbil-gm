@@ -55,7 +55,7 @@ Tienes todos los datos del 5 de octubre al 13 de noviembre de 2026 en `datos/sen
 |---|---|
 | **Portada** | Presentación de TXIRBIL y del proyecto |
 | **La nube en TXIRBIL** | Qué es la nube, tipos de servicio y qué servicios usamos |
-| **Partes de trabajo** | Formulario en la nube, código QR para la tablet y tabla con los últimos partes |
+| **Partes de trabajo** |  |Formulario en la nube, código QR para la tablet y tabla con los últimos partes
 | **Máquina conectada** | Gráficos de los sensores, semáforo y análisis de la avería |
 | **Tecnologías habilitadoras** | Fichas de las tecnologías de la Industria 4.0 aplicadas al mecanizado |
 | **Propuesta** | Qué tecnologías recomiendas comprar a TXIRBIL, en qué orden y cuánto cuestan |

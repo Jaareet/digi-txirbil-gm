@@ -11,10 +11,33 @@
 
   <!-- CABECERA -->
   <header class="bg-slate-900 text-white">
-    <div class="max-w-6xl mx-auto px-4 py-5">
+    <div class="max-w-6xl mx-auto px-4 py-5 flex items-center justify-between">
       <a href="index.html" class="font-bold text-xl">
         TXIRBIL <span class="text-amber-400">Taller Conectado</span>
       </a>
+
+      <button
+        id="boton-menu"
+        type="button"
+        class="md:hidden border border-slate-600 px-3 py-2 rounded-lg"
+        aria-controls="menu-principal"
+        aria-expanded="false"
+      >
+        Menú
+      </button>
+
+      <nav
+        id="menu-principal"
+        class="hidden md:flex flex-col md:flex-row gap-2 md:gap-5 absolute md:static top-20 left-4 right-4 bg-slate-900 p-4 md:p-0 rounded-lg md:rounded-none"
+        aria-label="Menú principal"
+      >
+        <a href="index.html" class="text-amber-400 font-semibold">Inicio</a>
+        <a href="nube.html" class="hover:text-amber-400">La nube</a>
+        <a href="partes.html" class="hover:text-amber-400">Partes</a>
+        <a href="maquina-conectada.html" class="hover:text-amber-400">Máquina conectada</a>
+        <a href="tecnologias.html" class="hover:text-amber-400">Tecnologías</a>
+        <a href="propuesta.html" class="hover:text-amber-400">Propuesta</a>
+      </nav>
     </div>
   </header>
 
@@ -192,5 +215,6 @@
   <!-- Papa Parse convierte el CSV en datos que JavaScript puede usar -->
   <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
   <script src="js/maquinas.js"></script>
+  <script src="js/menu.js"></script>
 </body>
 </html>
