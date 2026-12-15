@@ -113,6 +113,21 @@
       </div>
     </section>
 
+    <section id="nuestras-maquinas" class="bg-white border-y border-slate-200">
+      <div class="max-w-6xl mx-auto px-4 py-12">
+        <h2 class="text-3xl font-bold text-slate-900">Nuestras máquinas</h2>
+        <p class="mt-4 text-lg text-slate-600 max-w-4xl">
+          Estas son las máquinas del taller. Los datos aparecen desde el archivo
+          <span class="font-semibold">maquinas.csv</span>.
+        </p>
+
+        <p id="estado-maquinas" class="mt-6 text-slate-600" role="status">
+          Cargando máquinas...
+        </p>
+        <div id="tarjetas-maquinas" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-6"></div>
+      </div>
+    </section>
+
     <section class="bg-white border-t border-slate-200">
       <div class="max-w-6xl mx-auto px-4 py-12">
         <h2 class="text-3xl font-bold text-slate-900">
@@ -173,5 +188,9 @@
   <footer class="bg-slate-900 text-slate-400 text-xs text-center py-6">
     TXIRBIL Mecanizados S.L. · Empresa ficticia con fines educativos
   </footer>
+
+  <!-- Papa Parse convierte el CSV en datos que JavaScript puede usar -->
+  <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+  <script src="js/maquinas.js"></script>
 </body>
 </html>
